@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureText</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f6f8;
+    color: #20242b;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e9ed;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+}
+
+.logo span {
+    color: #2563eb;
+}
+
+/* MAIN CONTAINER */
+
+main {
+    width: calc(100% - 32px);
+    max-width: 620px;
+    margin: 65px auto;
+}
+
+.card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e6e8ed;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.035);
+}
+
+/* TABS */
+
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid #e8e9ed;
+    margin-bottom: 28px;
+}
+
+.tab {
+    position: relative;
+    padding: 0 0 13px;
+    background: none;
+    border: none;
+    color: #858b98;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: #2563eb;
+}
+
+/* HEADINGS */
+
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #20242b;
+    line-height: 1.5;
+}
+
+/* FORM ALIGNMENT */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #454b56;
+    margin-bottom: 9px;
+}
+
+textarea,
+input {
+    display: block;
+    width: 100%;
+    border: 1px solid #dfe2e8;
+    background: #ffffff;
+    border-radius: 7px;
+    padding: 13px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #20242b;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input {
+    height: 46px;
+    margin-bottom: 22px;
+}
+
+textarea:focus,
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #a0a5af;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+}
+
+/* BUTTONS */
+
+button {
+    font-family: 'Poppins', sans-serif;
+}
+
+.action {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 16px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 4px 0 25px;
+    transition: background 0.2s;
+}
+
+.action:hover {
+    background: #1d4ed8;
+}
+
+.action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* OUTPUT */
+
+.output-area {
+    width: 100%;
+    margin-top: 0;
+}
+
+.output {
+    background: #f8f9fb;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 16px;
+    margin-top: 11px;
+    background: #ffffff;
+    border: 1px solid #dfe2e8;
+    border-radius: 6px;
+    color: #454b56;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.secondary:hover {
+    background: #f1f3f6;
+}
+
+/* STATUS */
+
+#status {
+    min-height: 20px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #2563eb;
+    overflow-wrap: anywhere;
+}
+
+#status.error {
+    color: #dc2626;
+}
+
+/* VISIBILITY */
+
+.hidden {
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #999faa;
+    font-size: 11px;
+    padding: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header {
+        height: 65px;
+        padding: 0 20px;
+    }
+
+    main {
+        margin: 30px auto;
+    }
+
+    .card {
+        padding: 22px 18px;
+        border-radius: 9px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    textarea {
+        min-height: 115px;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        padding: 18px 14px;
+    }
+
+    .tabs {
+        gap: 22px;
+    }
+}</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Secure<span>Text</span></div>
+</header>
+
+<main>
+    <div class="card">
+
+        <div class="tabs">
+            <button class="tab active" id="encryptTab">Encrypt</button>
+            <button class="tab" id="decryptTab">Decrypt</button>
+        </div>
+
+        <section id="encryptSection">
+
+            <h2 class="section-title">Encrypt message</h2>
+
+            <label for="plainText">Message</label>
+            <textarea id="plainText" placeholder="Enter your message"></textarea>
+
+            <label for="encryptPassword" style="margin-top:20px;">
+                Password
+            </label>
+            <input type="password" id="encryptPassword"
+                   placeholder="Enter password">
+
+            <button class="action" id="encryptButton">
+                Encrypt
+            </button>
+
+            <div class="output-area">
+                <label for="encryptedOutput">Encrypted text</label>
+                <textarea id="encryptedOutput" class="output"
+                          readonly placeholder="Output"></textarea>
+
+                <button class="secondary" id="copyButton">Copy</button>
+            </div>
+
+        </section>
+
+        <section id="decryptSection" class="hidden">
+
+            <h2 class="section-title">Decrypt message</h2>
+
+            <label for="cipherText">Encrypted text</label>
+            <textarea id="cipherText" placeholder="Paste encrypted text"></textarea>
+
+            <label for="decryptPassword" style="margin-top:20px;">
+                Password
+            </label>
+            <input type="password" id="decryptPassword"
+                   placeholder="Enter password">
+
+            <button class="action" id="decryptButton">
+                Decrypt
+            </button>
+
+            <div class="output-area">
+                <label for="decryptedOutput">Decrypted message</label>
+                <textarea id="decryptedOutput" class="output"
+                          readonly placeholder="Output"></textarea>
+            </div>
+
+        </section>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+    </div>
+</main>
+
+<footer>
+    SecureText
+</footer>
+
+<script>
+"use strict";
+
+const ITERATIONS = 600000;
+const MAX_INPUT_SIZE = 1024 * 1024;
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder("utf-8", {fatal:true});
+
+function toBase64(bytes) {
+    let binary = "";
+    for (const byte of bytes) {
+        binary += String.fromCharCode(byte);
+    }
+    return btoa(binary);
+}
+
+function fromBase64(value) {
+    if (
+        typeof value !== "string" ||
+        value.length === 0 ||
+        !/^[A-Za-z0-9+/]*={0,2}$/.test(value) ||
+        value.length % 4 !== 0
+    ) {
+        throw new Error("Invalid data");
+    }
+
+    const binary = atob(value);
+
+    return Uint8Array.from(binary, c => c.charCodeAt(0));
+}
+
+async function generateKey(password, salt) {
+
+    const passwordKey = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+    );
+
+    return crypto.subtle.deriveKey(
+        {
+            name: "PBKDF2",
+            salt,
+            iterations: ITERATIONS,
+            hash: "SHA-256"
+        },
+        passwordKey,
+        {
+            name: "AES-GCM",
+            length: 256
+        },
+        false,
+        ["encrypt", "decrypt"]
+    );
+}
+
+async function encryptMessage(message, password) {
+
+    if (!message || !password) {
+        throw new Error("Enter message and password");
+    }
+
+    if (encoder.encode(message).length > MAX_INPUT_SIZE) {
+        throw new Error("Message too large");
+    }
+
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+
+    const key = await generateKey(password, salt);
+
+    const encrypted = await crypto.subtle.encrypt(
+        {
+            name: "AES-GCM",
+            iv,
+            tagLength: 128
+        },
+        key,
+        encoder.encode(message)
+    );
+
+    return JSON.stringify({
+        version: 1,
+        algorithm: "AES-256-GCM",
+        kdf: "PBKDF2-SHA256",
+        iterations: ITERATIONS,
+        salt: toBase64(salt),
+        iv: toBase64(iv),
+        ciphertext: toBase64(new Uint8Array(encrypted))
+    });
+}
+
+async function decryptMessage(encryptedText, password) {
+
+    if (!encryptedText || !password) {
+        throw new Error("Enter encrypted text and password");
+    }
+
+    if (
+        encoder.encode(encryptedText).length >
+        2 * MAX_INPUT_SIZE + 1000
+    ) {
+        throw new Error("Encrypted input too large");
+    }
+
+    const data = JSON.parse(encryptedText);
+
+    if (
+        !data ||
+        Array.isArray(data) ||
+        data.version !== 1 ||
+        data.algorithm !== "AES-256-GCM" ||
+        data.kdf !== "PBKDF2-SHA256" ||
+        data.iterations !== ITERATIONS
+    ) {
+        throw new Error("Invalid encryption format");
+    }
+
+    const salt = fromBase64(data.salt);
+    const iv = fromBase64(data.iv);
+    const ciphertext = fromBase64(data.ciphertext);
+
+    if (
+        salt.length !== 16 ||
+        iv.length !== 12 ||
+        ciphertext.length < 16 ||
+        ciphertext.length > MAX_INPUT_SIZE + 16
+    ) {
+        throw new Error("Invalid encrypted data");
+    }
+
+    const key = await generateKey(password, salt);
+
+    const decrypted = await crypto.subtle.decrypt(
+        {
+            name: "AES-GCM",
+            iv,
+            tagLength: 128
+        },
+        key,
+        ciphertext
+    );
+
+    return decoder.decode(decrypted);
+}
+
+const encryptTab = document.getElementById("encryptTab");
+const decryptTab = document.getElementById("decryptTab");
+
+const encryptSection = document.getElementById("encryptSection");
+const decryptSection = document.getElementById("decryptSection");
+
+const status = document.getElementById("status");
+
+function showStatus(message, error = false) {
+    status.textContent = message;
+    status.classList.toggle("error", error);
+}
+
+function switchTab(mode) {
+
+    const encrypt = mode === "encrypt";
+
+    encryptSection.classList.toggle("hidden", !encrypt);
+    decryptSection.classList.toggle("hidden", encrypt);
+
+    encryptTab.classList.toggle("active", encrypt);
+    decryptTab.classList.toggle("active", !encrypt);
+
+    showStatus("");
+}
+
+encryptTab.addEventListener("click", () => switchTab("encrypt"));
+decryptTab.addEventListener("click", () => switchTab("decrypt"));
+
+document.getElementById("encryptButton")
+.addEventListener("click", async function() {
+
+    const button = this;
+    const message = document.getElementById("plainText").value;
+    const password = document.getElementById("encryptPassword").value;
+    const output = document.getElementById("encryptedOutput");
+
+    output.value = "";
+    showStatus("");
+
+    if (!message || !password) {
+        showStatus("Enter message and password", true);
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        output.value = await encryptMessage(message, password);
+        showStatus("Encryption successful");
+    } catch (error) {
+        showStatus("Encryption failed", true);
+        console.error(error);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+document.getElementById("decryptButton")
+.addEventListener("click", async function() {
+
+    const button = this;
+    const message = document.getElementById("cipherText").value.trim();
+    const password = document.getElementById("decryptPassword").value;
+    const output = document.getElementById("decryptedOutput");
+
+    output.value = "";
+    showStatus("");
+
+    if (!message || !password) {
+        showStatus("Enter encrypted text and password", true);
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        output.value = await decryptMessage(message, password);
+        showStatus("Decryption successful");
+    } catch (error) {
+        showStatus("Decryption failed. Check password or encrypted data.", true);
+        console.error(error);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+document.getElementById("copyButton")
+.addEventListener("click", async function() {
+
+    const output = document.getElementById("encryptedOutput");
+
+    if (!output.value) {
+        showStatus("Nothing to copy", true);
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(output.value);
+        showStatus("Copied");
+    } catch (error) {
+        showStatus("Copy failed", true);
+    }
+});
+
+if (!window.isSecureContext || !window.crypto?.subtle) {
+    showStatus("Open using localhost or HTTPS", true);
+    document.getElementById("encryptButton").disabled = true;
+    document.getElementById("decryptButton").disabled = true;
+}
+</script>
+
+</body>
+</html>
